@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умови використання EasyFly</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta name="description" content="Умови використання застосунку EasyFly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens (same as index.html, Figma: EasyFly / Design System) ===== */
+  :root {
+    --white: #ffffff;
+    --grey-900: #1d283a; --grey-800: #2d3c54; --grey-700: #3f5373; --grey-600: #516990;
+    --grey-500: #6380af; --grey-300: #9db1d8; --grey-200: #bdcae4;
+    --grey-100: #e0e5f2; --grey-50: #eef1f8; --grey-10: #f8fafc;
+    --blue-900: #114083; --blue-800: #3c83f6; --blue-200: #d6dffd; --blue-100: #e9edfe; --blue-50: #f4f6fe;
+    --font-heading: "Montserrat", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --radius-card: 24px;
+    --container: 1200px;
+    --narrow: 800px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--grey-800); background: var(--grey-10); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Header (as on the main page) ===== */
+  .header { position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--grey-50); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; font-size: 22px; color: var(--grey-900); }
+  .logo__mark { width: 44px; height: 44px; display: block; margin: -4px 0; }
+  .header__right { display: flex; align-items: center; gap: 16px; }
+  .lang { display: inline-flex; padding: 4px; gap: 2px; background: var(--grey-50); border-radius: 999px; }
+  .lang a { min-width: 40px; height: 32px; padding: 0 10px; display: grid; place-items: center; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--grey-600); }
+  .lang a:hover { color: var(--grey-900); }
+  .lang a[aria-current="true"] { background: var(--blue-800); color: var(--white); }
+
+  /* ===== Policy text ===== */
+  .doc { max-width: var(--narrow); margin: 0 auto; padding: 64px 0 96px; }
+  .doc[hidden] { display: none; }
+  .doc h1 { font-family: var(--font-heading); font-weight: 700; font-size: 40px; line-height: 46px; color: var(--grey-900); text-wrap: balance; }
+  .doc .date { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--grey-500); }
+  .doc .lead { margin-top: 32px; padding: 24px; border-radius: var(--radius-card); background: var(--blue-50);
+    font-weight: 500; font-size: 18px; line-height: 28px; color: var(--grey-800); }
+  .doc h2 { margin-top: 48px; font-family: var(--font-heading); font-weight: 700; font-size: 24px; line-height: 30px; color: var(--grey-900); }
+  .doc p, .doc li { font-size: 16px; line-height: 26px; color: var(--grey-700); }
+  .doc h2 + p, .doc h2 + ul { margin-top: 14px; }
+  .doc p + p { margin-top: 14px; }
+  .doc p strong { color: var(--grey-900); font-weight: 600; }
+  .doc ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .doc li { position: relative; padding-left: 22px; }
+  .doc li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-800); }
+  .doc a { color: var(--blue-800); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .doc a:hover { color: var(--blue-900); }
+  /* Placeholders still to fill in before publishing */
+  mark.todo { background: #fff3b0; color: var(--grey-900); padding: 0 4px; border-radius: 4px; }
+
+  /* ===== Footer strip (as on the main page) ===== */
+  .footer { background: var(--grey-900); color: var(--grey-200); }
+  .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; max-width: var(--narrow); margin: 0 auto; padding: 40px 0 36px; }
+  .footer .logo { color: var(--white); }
+  .footer .logo__mark { filter: brightness(0) invert(1); }
+  .footer__links { display: flex; gap: 4px 24px; flex-wrap: wrap; justify-content: center; }
+  .footer__links a { color: var(--grey-200); font-size: 14px; }
+  .footer__links a:hover, .footer__links a[aria-current="page"] { color: var(--white); text-decoration: underline; }
+  .footer .c1 { font-size: 14px; color: var(--grey-300); }
+
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    .doc { padding: 40px 0 72px; }
+    .doc h1 { font-size: 28px; line-height: 34px; }
+    .doc .lead { margin-top: 24px; padding: 20px; font-size: 16px; line-height: 24px; }
+    .doc h2 { margin-top: 36px; font-size: 20px; line-height: 26px; }
+    .doc p, .doc li { font-size: 15px; line-height: 24px; }
+    .footer__bottom { flex-direction: column; text-align: center; gap: 12px; padding: 32px 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" data-home aria-label="EasyFly"><img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly</a>
+    <div class="header__right">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="?lang=uk" data-lang="uk">UA</a>
+        <a href="?lang=en" data-lang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== Українська (чернетка: перед публікацією показати юристу) ===== -->
+  <article class="doc" lang="uk" data-doc="uk">
+    <h1>Умови використання EasyFly</h1>
+    <p class="date">Діють з: <mark class="todo">[ДД.ММ.РРРР]</mark></p>
+    <p class="lead">EasyFly є безкоштовним покроковим гідом по аеропорту. Він підказує, але не замінює вказівок персоналу аеропорту та авіакомпанії. Користуючись застосунком, ви погоджуєтеся з цими умовами.</p>
+
+    <h2>Хто надає застосунок</h2>
+    <p>EasyFly розробляє Юлія Ващенко (Yuliia Vashchenko). Питання щодо цих умов пишіть на <mark class="todo">[email для звернень]</mark>.</p>
+
+    <h2>Що таке EasyFly</h2>
+    <p>Це довідковий застосунок для Android із текстовими інструкціями, голосовими підказками та короткими відео про звичайні процедури в аеропорту: від входу до посадки на літак і після прильоту. EasyFly не є офіційним застосунком жодного аеропорту чи авіакомпанії.</p>
+
+    <h2>Важливо пам'ятати</h2>
+    <ul>
+      <li>Інструкції в застосунку загальні. Правила в різних аеропортах відрізняються і можуть змінюватися.</li>
+      <li>Завжди дотримуйтеся вказівок персоналу аеропорту та авіакомпанії, інформації на табло та офіційних правил перевезення.</li>
+      <li>За вчасне прибуття, документи, багаж і посадку на свій рейс відповідаєте ви.</li>
+    </ul>
+
+    <h2>Вправи «Спокій»</h2>
+    <p>Вправи в розділі «Спокій» є простими техніками, щоб заспокоїтися. Це не медична і не психологічна допомога. Якщо вам погано, зверніться до персоналу аеропорту або по медичну допомогу.</p>
+
+    <h2>Безкоштовно і без реєстрації</h2>
+    <p>EasyFly безкоштовний, у ньому немає реєстрації та реклами. Усі інструкції та відео завантажуються разом із застосунком. Якщо встановити його заздалегідь, наприклад удома через Wi‑Fi, то в аеропорту можна читати інструкції та дивитися відео без підключення до інтернету.</p>
+    <p>Підключення потрібне, щоб завантажити сам застосунок, надіслати відгук або один раз завантажити голос асистента, якщо на вашому телефоні немає голосу для обраної мови. Якщо ви робите це через мобільний інтернет, оператор може стягувати плату за трафік за своїми тарифами.</p>
+
+    <h2>Як користуватися застосунком</h2>
+    <ul>
+      <li>Використовуйте EasyFly лише для особистих некомерційних потреб.</li>
+      <li>Не намагайтеся зламати, змінити, декомпілювати застосунок чи порушити його роботу.</li>
+      <li>У відгуках не пишіть образ і не надсилайте особисті дані інших людей.</li>
+    </ul>
+
+    <h2>Права на вміст</h2>
+    <p>Тексти, відео, ілюстрації, голос асистента та дизайн EasyFly належать розробнику або використовуються за ліцензією. Ви можете користуватися ними в застосунку для себе. Копіювати, поширювати чи продавати їх без письмового дозволу не можна.</p>
+
+    <h2>Відповідальність</h2>
+    <p>Застосунок надається «як є». Ми намагаємося, щоб інформація була точною та актуальною, але не можемо гарантувати, що вона завжди відповідає правилам конкретного аеропорту, а застосунок працює без збоїв. Наскільки це дозволяє закон, ми не відповідаємо за пропущені чи затримані рейси, додаткові витрати чи інші наслідки рішень, ухвалених на основі підказок застосунку. Права, які вам надає закон про захист прав споживачів, ці умови не обмежують.</p>
+
+    <h2>Ваші дані</h2>
+    <p>Які дані збирає EasyFly і як ними керувати, описано в <a href="privacy.html" data-legal>Політиці конфіденційності</a>.</p>
+
+    <h2>Вік</h2>
+    <p>EasyFly призначений для людей від 16 років.</p>
+
+    <h2>Зміни та припинення</h2>
+    <p>Ми можемо оновлювати застосунок, змінювати чи прибирати функції, а також змінювати ці умови. Нова версія з'явиться на цій сторінці з новою датою, про важливі зміни повідомимо в застосунку. Ви можете будь-коли припинити користування EasyFly, видаливши застосунок.</p>
+
+    <h2>Застосовне право</h2>
+    <p>Ці умови регулюються законодавством України. Якщо закон вашої країни дає вам додатковий захист як споживачу, він зберігається.</p>
+  </article>
+
+  <!-- ===== English (draft: have it checked by a lawyer before publishing) ===== -->
+  <article class="doc" lang="en" data-doc="en" hidden>
+    <h1>EasyFly Terms &amp; Conditions</h1>
+    <p class="date">Effective from: <mark class="todo">[DD.MM.YYYY]</mark></p>
+    <p class="lead">EasyFly is a free step-by-step airport guide. It gives you tips, but it does not replace instructions from airport and airline staff. By using the app, you agree to these terms.</p>
+
+    <h2>Who provides the app</h2>
+    <p>EasyFly is developed by Yuliia Vashchenko. For questions about these terms, write to <mark class="todo">[contact email]</mark>.</p>
+
+    <h2>What EasyFly is</h2>
+    <p>It is an informational Android app with text instructions, voice prompts and short videos about common airport procedures, from the entrance to boarding and after landing. EasyFly is not an official app of any airport or airline.</p>
+
+    <h2>Please keep in mind</h2>
+    <ul>
+      <li>The instructions in the app are general. Rules differ between airports and may change.</li>
+      <li>Always follow instructions from airport and airline staff, the information on departure boards and the official carriage rules.</li>
+      <li>You are responsible for arriving on time, your documents, your baggage and boarding your flight.</li>
+    </ul>
+
+    <h2>“Calm” exercises</h2>
+    <p>The exercises in the “Calm” section are simple techniques to help you calm down. They are not medical or psychological help. If you feel unwell, contact airport staff or seek medical help.</p>
+
+    <h2>Free and without sign-up</h2>
+    <p>EasyFly is free, with no sign-up and no ads. All instructions and videos are downloaded together with the app. If you install it in advance, for example at home over Wi‑Fi, you can read the instructions and watch the videos at the airport without an internet connection.</p>
+    <p>A connection is needed to download the app itself, to send feedback, or to download the assistant’s voice once if your phone has no voice for the language you chose. If you do this over mobile data, your operator may charge for it according to your plan.</p>
+
+    <h2>How to use the app</h2>
+    <ul>
+      <li>Use EasyFly only for personal, non-commercial purposes.</li>
+      <li>Don’t try to hack, modify or decompile the app or disrupt how it works.</li>
+      <li>In feedback, don’t write insults or send other people’s personal data.</li>
+    </ul>
+
+    <h2>Rights to the content</h2>
+    <p>The texts, videos, illustrations, assistant voice and design of EasyFly belong to the developer or are used under licence. You may use them in the app for yourself. You may not copy, distribute or sell them without written permission.</p>
+
+    <h2>Liability</h2>
+    <p>The app is provided “as is”. We try to keep the information accurate and up to date, but we cannot guarantee that it always matches the rules of a particular airport or that the app works without errors. To the extent permitted by law, we are not liable for missed or delayed flights, extra costs or other consequences of decisions made based on the app’s tips. These terms do not limit your rights under consumer protection law.</p>
+
+    <h2>Your data</h2>
+    <p>What data EasyFly collects and how to control it is described in the <a href="privacy.html" data-legal>Privacy Policy</a>.</p>
+
+    <h2>Age</h2>
+    <p>EasyFly is intended for people aged 16 and over.</p>
+
+    <h2>Changes and termination</h2>
+    <p>We may update the app, change or remove features, and change these terms. The new version will appear on this page with a new date, and we will let you know about important changes in the app. You can stop using EasyFly at any time by uninstalling the app.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of Ukraine. If the law of your country gives you additional protection as a consumer, it still applies.</p>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom">
+      <a href="index.html" class="logo" data-home><img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly</a>
+      <nav class="footer__links" aria-label="Legal">
+        <a href="privacy.html" data-legal data-t="privacy"></a>
+        <a href="terms.html" aria-current="page" data-t="terms"></a>
+      </nav>
+      <span class="c1">© 2026 EasyFly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const T = {
+    uk: { title: "Умови використання EasyFly", privacy: "Політика конфіденційності", terms: "Умови використання" },
+    en: { title: "EasyFly Terms & Conditions", privacy: "Privacy Policy", terms: "Terms & Conditions" },
+  };
+  // Same rule as on the main page: 1–2 letter words and list numbers stick to the next word, a dash never starts a line.
+  const glue = str => str
+    .replace(/(?<=^|[\s(«"“])([A-Za-zА-Яа-яІіЇїЄєҐґ'’&]{1,2}|\d+\.)[ \t\n]+/g, "$1 ")
+    .replace(/[ \t\n]+([—–→])/g, " $1");
+  document.querySelectorAll(".doc").forEach(doc => {
+    const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) n.textContent = glue(n.textContent);
+  });
+
+  function setLang(lang) {
+    const t = T[lang] || T.uk;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-doc]").forEach(d => { d.hidden = d.dataset.doc !== lang; });
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll("[data-home]").forEach(a => { a.href = "index.html?lang=" + lang; });
+    document.querySelectorAll('a[href^="terms.html"]').forEach(a => { a.href = "terms.html?lang=" + lang; });
+    document.querySelectorAll("[data-legal]").forEach(a => { a.href = "privacy.html?lang=" + lang; });
+    document.querySelectorAll(".lang a").forEach(a => a.setAttribute("aria-current", a.dataset.lang === lang));
+    try { localStorage.setItem("easyfly-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    setLang(a.dataset.lang);
+    history.replaceState(null, "", "?lang=" + a.dataset.lang);
+  }));
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let saved = null; try { saved = localStorage.getItem("easyfly-lang"); } catch (e) {}
+  setLang(T[fromUrl] ? fromUrl : (T[saved] ? saved : "uk"));
+</script>
+</body>
+</html>

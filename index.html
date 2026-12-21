@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyFly, гід по аеропорту</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta name="description" content="EasyFly крок за кроком проведе вас через аеропорт: від входу до крісла в літаку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens (Figma: EasyFly / Design System) ===== */
+  :root {
+    --white: #ffffff;
+    --red: #e31704;
+    --grey-900: #1d283a; --grey-800: #2d3c54; --grey-700: #3f5373; --grey-600: #516990;
+    --grey-500: #6380af; --grey-400: #7c9acc; --grey-300: #9db1d8; --grey-200: #bdcae4;
+    --grey-100: #e0e5f2; --grey-50: #eef1f8; --grey-10: #f8fafc;
+    --blue-900: #114083; --blue-800: #3c83f6; --blue-700: #5e91f7; --blue-600: #7ca1f9;
+    --blue-500: #93affa; --blue-400: #acc0fb; --blue-300: #bfcefc; --blue-200: #d6dffd;
+    --blue-100: #e9edfe; --blue-50: #f4f6fe;
+    --orange-800: #f97415; --orange-700: #fd844a; --orange-100: #ffede9; --orange-50: #fff8f6;
+    --green-500: #88cb15; --green-50: #e4ffcf;
+
+    --font-heading: "Montserrat", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+
+    --radius-btn: 12px;
+    --radius-card: 24px;
+    --container: 1200px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    font-family: var(--font-body);
+    color: var(--grey-800);
+    background: var(--grey-10);   /* the whole site sits on grey-10 */
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Typography (DS: H1 / h2 / h3 / B1 / C1) ===== */
+  /* Display — hero only; DS H1 scaled up for desktop web */
+  .display { font-family: var(--font-heading); font-weight: 700; font-size: 56px; line-height: 60px; color: var(--grey-900); letter-spacing: -0.01em; }
+  .h1 { font-family: var(--font-heading); font-weight: 700; font-size: 32px; line-height: 36px; color: var(--grey-900); }
+  .h2 { font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 28px; color: var(--grey-900); }
+  .h3 { font-family: var(--font-body); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--grey-900); }
+  .b1 { font-family: var(--font-body); font-weight: 500; font-size: 18px; line-height: 28px; color: var(--grey-700); }
+  .body { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 24px; color: var(--grey-700); }
+  .c1 { font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 16px; color: var(--grey-500); }
+  .section-title { font-family: var(--font-heading); font-weight: 700; font-size: 40px; line-height: 44px; color: var(--grey-900); }
+
+  /* ===== Buttons (DS: Buttons) ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 20px;
+    border-radius: var(--radius-btn); font-family: var(--font-heading); font-weight: 600; font-size: 18px;
+    border: 2px solid transparent; cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn svg { width: 16px; height: 16px; }
+  .btn--ghost { background: transparent; color: var(--grey-800); padding: 0 8px; height: 40px; font-size: 16px; }
+  .btn--ghost:hover { color: var(--blue-800); }
+  .btn--ghost:active { color: var(--blue-900); }
+  .btn:focus-visible, .lang a:focus-visible, .nav a:focus-visible, .gp-badge:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--grey-900); outline-offset: 2px; border-radius: var(--radius-btn);
+  }
+
+  /* Google Play badge (official artwork) */
+  .gp-badge { display: inline-block; line-height: 0; border-radius: 10px; }
+  .gp-badge img { height: 84px; width: auto; margin: -12px -12px; } /* official PNG has built-in padding */
+  .gp-badge img.is-tight { height: 80px; margin: 0; } /* the Ukrainian PNG has no built-in padding */
+  .gp-badge:hover { opacity: .9; }
+
+  /* ===== Wireframe placeholders ===== */
+  .ph {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+    background: repeating-linear-gradient(135deg, var(--blue-50) 0 14px, var(--white) 14px 28px);
+    border: 2px dashed var(--blue-300); border-radius: var(--radius-card);
+    color: var(--grey-500); font-size: 14px; font-weight: 500; padding: 24px;
+  }
+  .ph b { font-family: var(--font-heading); font-size: 16px; color: var(--grey-600); }
+  .ph--phone { width: 300px; aspect-ratio: 9 / 19.5; border-radius: 44px; border: 10px solid var(--grey-800); background: var(--blue-50); }
+
+  /* ===== Header ===== */
+  .header {
+    position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, .92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grey-50);
+  }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; font-size: 22px; color: var(--grey-900); }
+  .logo__mark { width: 44px; height: 44px; display: block; margin: -4px 0; }   /* the mark has ~6px of air inside its 60px box */
+  .header__right { display: flex; align-items: center; gap: 24px; }
+  .nav { display: flex; gap: 8px; }
+  .nav a { font-family: var(--font-body); font-weight: 500; font-size: 16px; color: var(--grey-700); padding: 8px 12px; border-radius: 10px; }
+  .nav a:hover { color: var(--blue-800); background: var(--blue-50); }
+
+  /* Language switch — segmented UA / EN */
+  .lang { display: inline-flex; padding: 4px; gap: 2px; background: var(--grey-50); border-radius: 999px; }
+  .lang a {
+    min-width: 40px; height: 32px; padding: 0 10px; display: grid; place-items: center; border-radius: 999px;
+    font-family: var(--font-body); font-weight: 600; font-size: 14px; color: var(--grey-600);
+  }
+  .lang a:hover { color: var(--grey-900); }
+  .lang a[aria-current="true"] { background: var(--blue-800); color: var(--white); }
+
+  /* ===== Hero ===== */
+  .hero { background: var(--grey-10); padding: 72px 0 calc(var(--gap) / 2); }
+  .hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .hero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .hero__cta { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .hero__visual { display: flex; justify-content: center; }
+
+  /* ===== Hero mockup with tooltips =====
+     Everything is laid out in Figma px of the 413×805 export and scaled with --u (1 Figma px). */
+  /* tooltips stick out of the phone (-13.5 … 493.5 of 413), so the width leaves room for them and the margin re-centres the group */
+  .mock { --w: min(360px, calc((100vw - 32px) / 1.23)); width: var(--w); aspect-ratio: 413 / 805; container-type: inline-size; position: relative; margin-right: calc(var(--w) * 0.16); }
+  .hero { overflow-x: clip; }
+  .mock__float { position: absolute; inset: 0; --u: calc(100cqw / 413); }
+  .mock__phone { width: 100%; height: 100%; display: block; } /* transparent PNG: phone + its soft shadow */
+  .tip { position: absolute; height: calc(48 * var(--u)); filter: drop-shadow(0 calc(16 * var(--u)) calc(8 * var(--u)) rgba(26, 64, 125, .14)); }
+  .tip__body {
+    display: flex; align-items: center; justify-content: center; height: 100%; padding: 0 calc(16 * var(--u));
+    background: var(--grey-500); color: var(--white); border-radius: calc(12 * var(--u)); position: relative;   /* grey-500 #6380af */
+    font: 600 calc(18 * var(--u)) / calc(24 * var(--u)) "Montserrat", sans-serif; white-space: nowrap;
+  }
+  .tip__tail { position: absolute; display: flex; align-items: center; justify-content: center; }
+  .tip__tail > span { position: relative; flex: none; width: calc(30 * var(--u)); height: calc(45.726 * var(--u)); }
+  .tip__tail svg { position: absolute; top: 7.97%; bottom: 25%; left: 9.68%; right: 9.68%; width: 81.64%; height: 67.03%; fill: var(--grey-500); }
+  /* placement (Figma: mockup node origin ≈ (22.5, 7) in the export) and the tail from each Figma component */
+  .tip--video { left: calc(211.5 * var(--u)); top: calc(128 * var(--u)); }
+  .tip--video .tip__tail { left: calc(-19 * var(--u)); bottom: calc(-25.68 * var(--u)); width: calc(50.646 * var(--u)); height: calc(54.675 * var(--u)); }
+  .tip--video .tip__tail > span { transform: rotate(-145.44deg); }
+  /* The pointer tip sits 24.6u below the tooltip's top: top = centre of the "Sound" button - 24.6.
+     The button is lower and wider in the English screenshot. */
+  .tip--audio { left: calc(211.5 * var(--u)); top: calc(245.4 * var(--u)); }
+  html[lang="en"] .tip--audio { left: calc(223.5 * var(--u)); top: calc(254.9 * var(--u)); }
+  html[lang="en"] .tip--video { top: calc(137.5 * var(--u)); }
+  .tip--audio .tip__tail { left: calc(-30 * var(--u)); bottom: calc(8.36 * var(--u)); width: calc(46.142 * var(--u)); height: calc(30.637 * var(--u)); }
+  .tip--audio .tip__tail > span { transform: rotate(-90.8deg); }
+  .tip--steps { left: calc(-13.5 * var(--u)); top: calc(607 * var(--u)); }
+  html[lang="en"] .tip--steps { top: calc(589 * var(--u)); }
+  .tip--steps .tip__tail { right: calc(-18.65 * var(--u)); bottom: calc(-25.68 * var(--u)); width: calc(50.645 * var(--u)); height: calc(54.675 * var(--u)); }
+  .tip--steps .tip__tail > span { transform: rotate(145.44deg); }
+
+  /* Intro: each tooltip grows out of its tail tip (the point it touches), one after another; then the group floats. */
+  .tip { transform-origin: var(--tip-x) var(--tip-y); }
+  .tip--video { --tip-x: calc(-4.6 * var(--u)); --tip-y: calc(62.1 * var(--u)); }
+  .tip--audio { --tip-x: calc(-26.1 * var(--u)); --tip-y: calc(24.6 * var(--u)); }
+  .tip--steps { --tip-x: calc(100% + 4.2 * var(--u)); --tip-y: calc(62.1 * var(--u)); }
+  @keyframes tip-in {
+    0% { opacity: 0; transform: scale(0); }
+    40% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  /* After the intro only the tooltips float; the phone stays still.
+     The float uses the separate `translate` property, so it does not fight the intro's `transform`. */
+  .tip { animation: tip-in 700ms cubic-bezier(.34, 1.56, .64, 1) both, tip-float 5s ease-in-out infinite; }
+  .tip--video { animation-delay: 500ms, 1.8s; }
+  .tip--audio { animation-name: tip-in, tip-sway; animation-delay: 750ms, 2.6s; }
+  .tip--steps { animation-delay: 1000ms, 3.4s; }
+  @keyframes tip-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 calc(-6 * var(--u)); }
+  }
+  @keyframes tip-sway {   /* equal up and down, so the pointer stays centred on the "Sound" button */
+    0%, 50%, 100% { translate: 0 0; }
+    25% { translate: 0 calc(-3 * var(--u)); }
+    75% { translate: 0 calc(3 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+
+  /* ===== Section shell ===== */
+  /* One gap between every two blocks: each block gives half of it above and below its content. */
+  :root { --gap: 128px; --narrow: 960px; }   /* --narrow: width shared by the FAQ, the support box and the footer card */
+  .section { padding: calc(var(--gap) / 2) 0; }
+  #about { padding-bottom: calc(var(--gap) / 2 - 24px); }   /* the photos carry ~24px of white under the feet */
+  #faq { padding-bottom: var(--gap); }                       /* last block before the footer card gets the full gap */
+  .section--tint { background: var(--grey-10); }
+  .section__head { max-width: 720px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; }
+  .section__head--center { margin-left: auto; margin-right: auto; text-align: center; align-items: center; }
+
+  /* ===== About ===== */
+  .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about__story { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 460px; }
+  /* Flipbook: people swap with a long soft crossfade (photos or short looping videos) */
+  .flipbook { position: relative; aspect-ratio: 4 / 5; max-height: 560px; width: 100%; border-radius: var(--radius-card); overflow: hidden; }
+  .flipbook__frame {
+    position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; transform: scale(1.015); filter: blur(2px);
+    transition: opacity 1600ms cubic-bezier(.4, 0, .2, 1), transform 1600ms cubic-bezier(.4, 0, .2, 1), filter 1600ms cubic-bezier(.4, 0, .2, 1);
+    will-change: opacity, transform;
+    mix-blend-mode: multiply;   /* the photos' white backdrop takes the page colour */
+  }
+  .flipbook__frame.is-on { opacity: 1; transform: scale(1); filter: blur(0); }
+  .flipbook__frame img, .flipbook__frame video { height: 100%; width: 100%; object-fit: contain; object-position: bottom center; }
+  /* photos have an off-white backdrop (~#fcfcfc with soft vignetting); lift it to pure white so no box shows on the page */
+  .flipbook__frame img { filter: brightness(1.04) contrast(1.03); }
+  .flipbook__frame svg { height: 88%; width: auto; }
+  .flipbook__note { position: absolute; left: 16px; top: 16px; font-size: 12px; font-weight: 600; color: var(--grey-500); background: var(--grey-10); border: 1px dashed var(--blue-300); border-radius: 999px; padding: 6px 10px; }
+
+  /* ===== Features ===== */
+  /* ===== Feature tour (sticky, scroll-driven, like a pinned card) =====
+     The card pins under the header; scroll progress fades each text in and out
+     (scrubbed, not timed), and the app screen inside the phone switches between texts.
+     Lengths are in viewport heights: one segment per step, then a short tail with the phone alone.
+     The first text is already on when the card arrives, so the block never opens empty. */
+  .features { background: var(--grey-10); }
+  .features .section__head { position: relative; z-index: 1; }
+  .features .section__head .b1 { max-width: 520px; text-wrap: balance; } /* stays above the stage that slides up under it */
+  /* The texts are centred in a full-height stage, so pull the stage up under the title:
+     this halves the gap between the subtitle and the first text (≈290px → ≈145px). */
+  .tour-wrap { position: relative; margin-top: calc(8px - 16.5svh); --inset: 64px; --radius: 45px; --x: 0px; --r: 0px; --shadow: 0; }
+  /* The stage is full width and the page colour, so no card is visible at first; it turns white as it becomes a card.
+     After the last slide, as it scrolls away, it shrinks into a rounded card with a shadow (JS sets --x, --r, --shadow). */
+  .tour { --header: 72px; --lead: 0; --seg: 1.1; --tail: 0.35; --steps: 4;
+    position: relative; background: color-mix(in srgb, var(--white) calc(var(--shadow) * 100%), var(--grey-10));
+    clip-path: inset(0 var(--x) round var(--r));
+    height: calc((var(--lead) + var(--steps) * var(--seg) + var(--tail)) * 100svh + 100svh - var(--header)); }
+  .tour__shadow { position: absolute; top: 0; bottom: 0; left: var(--x); right: var(--x); border-radius: var(--r);
+    box-shadow: 0 27px 104px rgba(0, 0, 0, .12); pointer-events: none; opacity: var(--shadow); }
+  .tour__sticky {
+    position: sticky; top: var(--header); height: calc(100svh - var(--header)); min-height: 520px;
+    overflow: hidden; container-type: size;
+    background: inherit;   /* the hand photo multiplies onto this layer, so it must carry the stage colour */
+  }
+  .tour__texts { position: absolute; left: max(144px, calc((100% - 1200px) / 2 + 88px)); top: 0; bottom: 0; width: min(36%, 480px); }
+  .tour__step {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px;
+    opacity: 0; will-change: opacity;
+  }
+  .tour__dots { position: absolute; left: -56px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+  .tour__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--blue-200); cursor: pointer; transition: height .4s cubic-bezier(.4, 0, .2, 1), width .4s cubic-bezier(.4, 0, .2, 1), background .4s; }
+  .tour__dots button.is-on { height: 28px; background: var(--blue-800); }
+  /* Mockup: phone screen sits at x 34.4%, y 9.1% of the photo, phone centre at (47.5%, 31.6%).
+     The photo is 135% of the card tall, so the phone fills ~62% of the card and the arm is cut by the card's bottom edge. */
+  .tour__device {
+    position: absolute; height: 135cqh; aspect-ratio: 1024 / 1280;
+    top: calc(50cqh - 135cqh * 0.316); left: calc(70cqw - 135cqh * 0.8 * 0.475);
+  }
+  .tour__hand { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; filter: brightness(1.025); } /* white photo backdrop takes the stage colour */
+  .tour__screen { position: absolute; left: 34.2%; top: 9%; width: 26.5%; height: 45.3%; overflow: hidden; border-radius: 10.4% / 4.9%; background: var(--white); }
+  .tour__screen img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    opacity: 0; transition: opacity 500ms cubic-bezier(.4, 0, .2, 1);
+  }
+  .tour__screen img.is-on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tour__screen img { transition: none; } }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; }
+  .checklist li::before {
+    content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%;
+    background: var(--green-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236aa00e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 13px no-repeat;
+  }
+
+
+  /* ===== FAQ ===== */
+  .faq { max-width: var(--narrow); margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq details { background: var(--white); border: 1px solid var(--grey-100); border-radius: 16px; transition: border-color .15s; }
+  .faq details[open] { border-color: var(--blue-300); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 20px 24px; font-family: var(--font-body); font-weight: 600; font-size: 18px; line-height: 24px; color: var(--grey-900);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: 32px; height: 32px; border-radius: 10px; border: 1.5px solid var(--blue-300);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d3c54' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 16px no-repeat;
+    transition: transform .2s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .answer { padding: 0 24px 22px; white-space: pre-line; }
+  .support {
+    max-width: var(--narrow); margin: 32px auto 0; padding: 24px; border-radius: var(--radius-card); background: var(--blue-50);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .support a.mail { font-family: var(--font-heading); font-weight: 600; color: var(--blue-800); }
+  .support a.mail:hover { color: var(--blue-900); text-decoration: underline; }
+
+  /* ===== Footer ===== */
+  /* Footer: blue card (blue-800) on the seam between the page (grey-10) and a dark band (grey-900), like the reference */
+  .footer { --seam: 64%; color: var(--grey-200); }
+  .footer__stage { background: linear-gradient(180deg, transparent 0 var(--seam), var(--grey-900) var(--seam)); }
+  .footer__cta { position: relative; max-width: var(--narrow); margin: 0 auto; padding: 56px 40px 52px; border-radius: var(--radius-card);
+    background: var(--blue-800); color: var(--white); text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    box-shadow: 0 24px 48px rgba(17, 64, 131, .22); isolation: isolate; }
+  .footer__title { font-family: var(--font-heading); font-weight: 700; font-size: 36px; line-height: 42px; color: var(--white); max-width: 560px; text-wrap: balance; }
+  .footer__sub { font-size: 16px; line-height: 24px; color: var(--blue-100); max-width: 460px; text-wrap: balance; }
+  .footer__cta .gp-badge { margin-top: 10px; }
+  /* logo left, legal links in the middle, copyright right, with equal space between the three */
+  .footer__bottom { background: var(--grey-900); display: flex; justify-content: space-between; align-items: center; gap: 16px 24px;
+    max-width: var(--narrow); margin: 0 auto; padding: 40px 0 36px; }
+  .footer > .container { background: var(--grey-900); max-width: none; }   /* the dark band runs edge to edge */
+  .footer .logo { color: var(--white); }
+  .footer .logo .logo__mark { filter: brightness(0) invert(1); }   /* one-colour white mark on the dark band */
+  .footer .logo { justify-self: start; }
+  .footer__copy { justify-self: end; }
+  .footer__links { display: flex; gap: 4px 24px; flex-wrap: wrap; justify-content: center; }
+  .footer__links a { color: var(--grey-200); font-size: 14px; }
+  .footer__links a:hover { color: var(--white); text-decoration: underline; }
+  .footer .c1 { color: var(--grey-300); }
+  @media (max-width: 720px) {
+    .footer__cta { padding: 52px 24px 40px; }
+    .footer__title { font-size: 28px; line-height: 34px; }
+    .footer__bottom { flex-direction: column; text-align: center; gap: 12px; }
+    .footer .logo, .footer__copy { justify-self: center; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .display { font-size: 40px; line-height: 44px; }
+    .section-title { font-size: 32px; line-height: 36px; }
+    .hero__grid, .about__grid { grid-template-columns: 1fr; gap: 40px; }
+    .about__story { max-width: none; }   /* full width under the photo, text stays left-aligned */
+    .nav { display: none; }
+    /* One column here: section heads line up on the left like the texts under them,
+       and the first slide starts 40px below the features head (16px + the 24px the text sits inside the stage). */
+    .section__head--center { margin-left: 0; text-align: left; align-items: flex-start; }
+    .section__head--center .b1, .features .section__head .b1 { text-wrap: pretty; max-width: none; }
+    .features .section__head { margin-bottom: 0; }
+    .tour-wrap { --inset: 12px; --radius: 24px; margin-top: 16px; }
+    .tour { --lead: 0; --seg: 1; --tail: 0.3; }
+    .tour__sticky { min-height: 0; }
+    .tour__texts { left: 24px; right: 24px; width: auto; top: 24px; bottom: auto; height: 48cqh; }   /* same left edge as the container */
+    .tour__step { justify-content: flex-start; gap: 10px; }
+    .tour__step .h1 { font-size: 24px; line-height: 28px; }
+    .tour__step .body { font-size: 15px; line-height: 22px; }
+    .tour__step .checklist { gap: 6px; margin-top: 0; }
+    .tour__dots { display: none; }
+    /* Phone right under the text of the current slide. JS sets --text-end (bottom of that text, px from the top of the stage):
+       the screen starts 32px below it, and the photo shrinks only when a long text would push the screen past the bottom. */
+    .tour__device {
+      --gap: 32px;
+      --room: calc(100cqh - var(--text-end, 40cqh) - var(--gap));   /* from the top of the screen to the bottom of the stage */
+      /* The arm runs into the photo's right edge at ~80% of its height, so the stage must end above that point
+         (0.8 - 0.09 = 0.71 of the photo below the screen's top), otherwise the arm looks cut off in mid-air. */
+      --dev-h: max(min(88cqh, calc((var(--room) - 16px) / 0.453)), calc(var(--room) / 0.69));
+      height: var(--dev-h);
+      top: calc(var(--text-end, 40cqh) + var(--gap) - var(--dev-h) * 0.09);
+      left: calc(50cqw - var(--dev-h) * 0.8 * 0.475);
+      transition: top 600ms cubic-bezier(.4, 0, .2, 1), height 600ms cubic-bezier(.4, 0, .2, 1), left 600ms cubic-bezier(.4, 0, .2, 1);
+    }
+    :root { --gap: 96px; }
+    #about { padding-bottom: calc(var(--gap) / 2); }   /* text comes after the photo here, so no white edge to make up for */
+  }
+  /* Phones: tighter type and spacing so every block reads as one calm column */
+  @media (max-width: 560px) {
+    :root { --gap: 80px; }
+    .container { padding: 0 20px; }
+    .display { font-size: 32px; line-height: 38px; }
+    .section-title { font-size: 28px; line-height: 34px; }
+    .b1 { font-size: 16px; line-height: 24px; }
+    .section__head { gap: 12px; margin-bottom: 32px; }
+    .ph--phone { width: 240px; }
+
+    .hero { padding-top: 32px; }
+    .hero__grid { gap: 48px; }
+
+    .about__grid { gap: 24px; }
+    .flipbook { max-height: 360px; }
+
+    .tour__texts { left: 20px; right: 20px; }
+
+    .faq { gap: 10px; }
+    .faq summary { font-size: 16px; line-height: 22px; padding: 16px 20px; gap: 12px; }
+    .faq .answer { padding: 0 20px 18px; font-size: 15px; line-height: 22px; }
+    .support { padding: 20px; gap: 8px; }
+
+    .footer__cta { padding: 40px 20px 32px; gap: 12px; }
+    .footer__title { font-size: 24px; line-height: 30px; }
+    .footer__sub { font-size: 15px; line-height: 22px; }
+    .footer__bottom { padding: 32px 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="EasyFly">
+      <img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly
+    </a>
+    <div class="header__right">
+      <nav class="nav" aria-label="Main">
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#features" data-i18n="nav.features"></a>
+        <a href="#faq" data-i18n="nav.support"></a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <a href="?lang=uk" data-lang="uk">UA</a>
+        <a href="?lang=en" data-lang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 class="display" data-i18n="hero.title"></h1>
+      <p class="b1" data-i18n="hero.sub"></p>
+      <div class="hero__cta">
+        <a class="gp-badge" href="#" data-gp-link><img data-gp-badge alt="Get it on Google Play"></a>
+        <span class="c1" data-i18n="hero.note" style="white-space: pre-line; line-height: 20px;"></span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <!-- Mockup "Перший екран" + tooltips from Figma (Draft). Positions are in Figma px on a 413px-wide export. -->
+      <div class="mock" aria-hidden="true">
+        <div class="mock__float">
+          <img class="mock__phone" data-src-uk="assets/hero-phone.png" data-src-en="assets/hero-phone-en.png" alt="">
+          <div class="tip tip--video"><span class="tip__tail"><span><svg viewBox="0 0 24.1919 30.6485" preserveAspectRatio="none"><path d="M10.2256 1.29155C10.8779 -0.430514 13.314 -0.430516 13.9663 1.29154L24.0604 27.9401C24.5561 29.2486 23.5893 30.6485 22.1901 30.6485H2.00183C0.602602 30.6485 -0.36413 29.2486 0.131516 27.9401L10.2256 1.29155Z"/></svg></span></span><span class="tip__body" data-i18n="tip.video"></span></div>
+          <div class="tip tip--audio"><span class="tip__tail"><span><svg viewBox="0 0 24.1919 30.6485" preserveAspectRatio="none"><path d="M10.2256 1.29155C10.8779 -0.430514 13.314 -0.430516 13.9663 1.29154L24.0604 27.9401C24.5561 29.2486 23.5893 30.6485 22.1901 30.6485H2.00183C0.602602 30.6485 -0.36413 29.2486 0.131516 27.9401L10.2256 1.29155Z"/></svg></span></span><span class="tip__body" data-i18n="tip.audio"></span></div>
+          <div class="tip tip--steps"><span class="tip__tail"><span><svg viewBox="0 0 24.1919 30.6485" preserveAspectRatio="none"><path d="M10.2256 1.29155C10.8779 -0.430514 13.314 -0.430516 13.9663 1.29154L24.0604 27.9401C24.5561 29.2486 23.5893 30.6485 22.1901 30.6485H2.00183C0.602602 30.6485 -0.36413 29.2486 0.131516 27.9401L10.2256 1.29155Z"/></svg></span></span><span class="tip__body" data-i18n="tip.steps"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <h2 class="section-title" data-i18n="about.title"></h2>
+      <p class="b1" data-i18n="about.lead"></p>
+    </div>
+  </div>
+  <div class="container about__grid">
+    <div class="flipbook" id="flipbook" aria-hidden="true">
+      <span class="flipbook__note" data-i18n="ph.flip"></span>
+    </div>
+    <div class="about__story">
+      <p class="body" data-i18n="about.p1"></p>
+      <p class="body" data-i18n="about.p2"></p>
+      <p class="body" data-i18n="about.p3"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <h2 class="section-title" data-i18n="feat.title"></h2>
+      <p class="b1" data-i18n="feat.sub"></p>
+    </div>
+  </div>
+
+  <!-- Scroll-driven tour: a white card that opens to full width while it is pinned,
+       texts on the left change step by step, the screen in the hand-held phone changes with them,
+       and at the end the card shrinks back to a rounded card and scrolls away. -->
+  <div class="tour-wrap">
+    <div class="tour__shadow" aria-hidden="true"></div>
+    <div class="tour" id="tour">
+      <div class="tour__sticky">
+        <div class="tour__texts">
+          <article class="tour__step" data-step="0" style="opacity: 1;">
+            <h3 class="h1" data-i18n="f1.title"></h3>
+            <p class="body" data-i18n="f1.text"></p>
+          </article>
+          <article class="tour__step" data-step="1">
+            <h3 class="h1" data-i18n="f2.title"></h3>
+            <p class="body" data-i18n="f2.text"></p>
+            <ul class="checklist body">
+              <li data-i18n="f2.l1"></li><li data-i18n="f2.l2"></li>
+            </ul>
+          </article>
+          <article class="tour__step" data-step="2">
+            <h3 class="h1" data-i18n="fv.title"></h3>
+            <p class="body" data-i18n="fv.text"></p>
+          </article>
+          <article class="tour__step" data-step="3">
+            <h3 class="h1" data-i18n="f3.title"></h3>
+            <p class="body" data-i18n="f3.text"></p>
+            <ul class="checklist body">
+              <li data-i18n="f3.l1"></li><li data-i18n="f3.l2"></li>
+            </ul>
+            <p class="body" data-i18n="f3.after"></p>
+          </article>
+          <div class="tour__dots" role="tablist" aria-label="Steps">
+            <button class="is-on" data-go="0" aria-label="1"></button><button data-go="1" aria-label="2"></button>
+            <button data-go="2" aria-label="3"></button><button data-go="3" aria-label="4"></button>
+          </div>
+        </div>
+        <div class="tour__device" aria-hidden="true">
+          <img class="tour__hand" src="assets/hand-phone.jpg" alt="">
+          <div class="tour__screen">
+            <img class="is-on" data-src-uk="assets/screens/01.jpg" data-src-en="assets/screens/01-en.jpg" alt="">
+            <img data-src-uk="assets/screens/02.jpg" data-src-en="assets/screens/02-en.jpg" alt="" loading="lazy">
+            <img src="assets/screens/03.jpg" alt="" loading="lazy">
+            <img data-src-uk="assets/screens/04.jpg" data-src-en="assets/screens/04-en.jpg" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <h2 class="section-title" data-i18n="faq.title"></h2>
+    </div>
+    <div class="faq" id="faq-list"></div>
+    <div class="support">
+      <p class="h3" data-i18n="faq.more"></p>
+      <!-- TODO: replace with the real support address -->
+      <a class="mail" href="mailto:support@easyfly.app">support@easyfly.app</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <!-- A blue card sits on the seam between the light page and the dark footer band -->
+  <div class="footer__stage">
+    <div class="container">
+      <div class="footer__cta">
+        <h2 class="footer__title" data-i18n="footer.title"></h2>
+        <p class="footer__sub" data-i18n="footer.sub"></p>
+        <a class="gp-badge" href="#" data-gp-link><img data-gp-badge alt="Get it on Google Play"></a>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer__bottom">
+      <a href="#top" class="logo"><img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly</a>
+      <nav class="footer__links" aria-label="Legal">
+        <a href="privacy.html" data-i18n="footer.privacy"></a>
+        <a href="terms.html" data-i18n="footer.terms"></a>
+      </nav>
+      <span class="c1 footer__copy">© 2026 EasyFly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Google Play listing URL — fill in after publishing
+  const PLAY_URL = "#";
+
+  const I18N = {
+    uk: {
+      "meta.title": "EasyFly, гід по аеропорту для першого польоту",
+      "nav.about": "Про EasyFly",
+      "nav.features": "Функціонал",
+      "nav.support": "Підтримка",
+
+      "hero.title": "EasyFly твій помічник в аеропорту",
+      "hero.sub": "Прості інструкції, голосові підказки та відео допоможуть пройти всі етапи в аеропорту від входу до посадки.",
+      "hero.note": "Безкоштовно для завантаження.\nПрацює без інтернету.",
+
+      "about.title": "Для тих, хто летить уперше або давно не літав",
+      "about.lead": "EasyFly допомагає розібратися в аеропорту та пройти всі етапи подорожі без зайвого хвилювання.",
+      "about.p1": "Перший політ може бути непростим досвідом. Реєстрація, контроль безпеки та посадка на літак звичні для досвідчених мандрівників, але незнайомі для новачків.",
+      "about.p2": "Не всі знають, як орієнтуватися в аеропорту. EasyFly створений, щоб пояснити незнайомі процедури та допомогти впевнено пройти кожен етап.",
+      "about.p3": "Він підказує, куди йти, що робити та чого очікувати далі. Текстові інструкції, голосові підказки й короткі відео допомагають зорієнтуватися в аеропорту та спокійно дістатися до свого місця в літаку.",
+
+      "feat.title": "Усе необхідне поруч",
+      "feat.sub": "Жодних складних налаштувань. Відкриваєте застосунок в аеропорту і дотримуєтесь порад асистента.",
+
+      "f1.title": "Шість етапів, і ви на борту",
+      "f1.text": "Кожен етап має окремий екран із простими поясненнями, куди йти, що підготувати і на що звернути увагу. Ви завжди знаєте, на якому ви кроці і скільки залишилось.",
+
+      "f2.title": "Підказки, які можна слухати",
+      "f2.text": "Асистент озвучує кожен крок, тож не треба постійно дивитися в екран. Можна стежити за табло і за своїми речами.",
+      "f2.l1": "Кнопка «Повтор», якщо щось пропустили",
+      "f2.l2": "Голос можна вимкнути будь-якої миті",
+
+      "fv.title": "Відеоінструкції для кожного етапу",
+      "fv.text": "Переглядайте короткі відео та знайомтеся з процедурами в аеропорту заздалегідь. Жодних несподіванок, бо ви вже знатимете, чого очікувати.",
+      "f3.title": "Коли стає тривожно",
+      "f3.text": "Натовп, незнайома обстановка та хвилювання можуть викликати розгубленість і завадити зосередитися. Якщо відчуваєте тривогу, натисніть кнопку «Спокій» на будь-якому екрані. Там знайдете прості вправи, які допоможуть заспокоїтися та повернутися до теперішнього моменту.",
+      "f3.l1": "Дихання за квадратом — 2 хвилини спокійного дихання.",
+      "f3.l2": "Паніка, стоп! — проста техніка, щоб переключити увагу та повернути відчуття спокою.",
+      "f3.after": "Після вправи ви повертаєтеся на той крок, де зупинилися.",
+
+
+
+      "faq.title": "Часті запитання",
+      "faq.more": "Не знайшли відповідь? Напишіть нам",
+
+      "footer.title": "EasyFly — ваш помічник на кожному кроці",
+      "footer.sub": "Завантажте EasyFly заздалегідь і пройдіть весь шлях крок за кроком.",
+      "footer.privacy": "Політика конфіденційності",
+      "footer.terms": "Умови використання",
+
+      "tip.video": "Зрозумілі відео інструкції",
+      "tip.audio": "Аудіо супровід",
+      "tip.steps": "Покрокова навігація",
+      "ph.flip": "Заглушка. Тут будуть ваші фото мандрівників",
+
+      faq: [
+        ["Скільки коштує застосунок?", "EasyFly безкоштовний."],
+        ["Чи потрібен інтернет?", "В аеропорту інтернет не потрібен. Усі інструкції та відео завантажуються разом із застосунком, тому встановіть його заздалегідь. Підключення знадобиться, щоб надіслати відгук або один раз завантажити голос асистента, якщо на телефоні немає голосу для вашої мови."],
+        ["Що робити, якщо я розхвилююся?", "Натисніть кнопку «Спокій» на будь-якому екрані. Застосунок проведе вас через прості вправи для заспокоєння, а потім поверне до того ж кроку."],
+        ["Які мови підтримує застосунок?", "Українську, англійську та польську. Мову можна змінити в налаштуваннях (іконка шестерні в заголовку)."],
+        ["Чи збережеться мій прогрес?", "Так, ваші налаштування та поточний крок зберігаються автоматично."],
+        ["Обрано мою мову, але асистент мовчить. Що робити?", "На телефоні немає голосу для цієї мови. Його потрібно один раз завантажити.\n1. Підключіться до інтернету.\n2. Натисніть «Встановити» у вікні «Голос не встановлено».\n3. Дочекайтеся завантаження. Після цього асистент говоритиме навіть без інтернету."]
+      ]
+    },
+
+    en: {
+      "meta.title": "EasyFly, your airport guide for a first flight",
+      "nav.about": "About EasyFly",
+      "nav.features": "Features",
+      "nav.support": "Support",
+
+      "hero.title": "EasyFly is your airport assistant",
+      "hero.sub": "Simple instructions, voice tips and videos help you get through every stage at the airport, from the entrance to boarding.",
+      "hero.note": "Free to download. Works offline.",
+
+      "about.title": "For first-time flyers and anyone who hasn’t flown in a while",
+      "about.lead": "EasyFly helps you find your way around the airport and get through every stage of the trip without unnecessary worry.",
+      "about.p1": "A first flight can be a tough experience. Check-in, security and boarding are routine for seasoned travellers but unfamiliar to first-timers.",
+      "about.p2": "Not everyone knows how to find their way around an airport. EasyFly was made to explain unfamiliar procedures and help you get through every stage with confidence.",
+      "about.p3": "It tells you where to go, what to do and what to expect next. Text instructions, voice tips and short videos help you find your way around the airport and calmly get to your seat on the plane.",
+
+      "feat.title": "Everything you need, close at hand",
+      "feat.sub": "No complicated setup. Open the app at the airport and follow the assistant’s tips.",
+
+      "f1.title": "Six stages, and you’re on board",
+      "f1.text": "Each stage has its own screen that explains where to go, what to prepare and what to watch out for. You always know which step you’re on and how many are left.",
+
+      "f2.title": "Tips you can listen to",
+      "f2.text": "The assistant reads every step aloud, so you don’t have to stare at the screen. Keep your eyes on the departure board and your bags.",
+      "f2.l1": "A “Replay” button if you missed something",
+      "f2.l2": "Turn the voice off at any time",
+
+      "fv.title": "Video instructions for every stage",
+      "fv.text": "Watch short videos and get to know airport procedures in advance. No surprises, because you’ll already know what to expect.",
+      "f3.title": "When you feel anxious",
+      "f3.text": "Crowds, an unfamiliar place and nerves can throw you off and make it hard to focus. If you feel anxious, tap the “Calm” button on any screen. There you’ll find simple exercises that help you calm down and come back to the present moment.",
+      "f3.l1": "Box breathing — 2 minutes of calm breathing.",
+      "f3.l2": "Panic, stop! — a simple technique to shift your attention and bring back a sense of calm.",
+      "f3.after": "After the exercise you return to the step where you left off.",
+
+
+
+      "faq.title": "Frequently asked questions",
+      "faq.more": "Didn’t find an answer? Write to us",
+
+      "footer.title": "EasyFly — your helper at every step",
+      "footer.sub": "Download EasyFly in advance and go all the way step by step.",
+      "footer.privacy": "Privacy Policy",
+      "footer.terms": "Terms & Conditions",
+
+      "tip.video": "Clear video instructions",
+      "tip.audio": "Audio guidance",
+      "tip.steps": "Step-by-step navigation",
+      "ph.flip": "Placeholder. Your traveller photos go here",
+
+      faq: [
+        ["How much does the app cost?", "EasyFly is free."],
+        ["Do I need the internet?", "You don’t need it at the airport. All instructions and videos are downloaded together with the app, so install it in advance. You’ll need a connection to send feedback, or to download the assistant’s voice once if your phone has no voice for your language."],
+        ["What if I start feeling anxious?", "Press the “Calm” button on any screen. The app guides you through simple calming exercises and then takes you back to the same step."],
+        ["Which languages does the app support?", "Ukrainian, English and Polish. You can change the language in settings (the gear icon in the header)."],
+        ["Will my progress be saved?", "Yes, your settings and current step are saved automatically."],
+        ["I chose my language, but the assistant is silent. What should I do?", "Your phone has no voice for this language yet. Download it once.\n1. Connect to the internet.\n2. Tap “Install” in the “Voice not installed” window.\n3. Wait for the download to finish. After that the assistant speaks even offline."]
+      ]
+    }
+  };
+
+  const BADGES = {
+    uk: "https://play.google.com/intl/en_us/badges/static/images/badges/ua_badge_web_generic.png",
+    en: "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+  };
+  const BADGE_ALT = { uk: "Завантажити з Google Play", en: "Get it on Google Play" };
+
+  // No hanging short words: a 1–2 letter word (і, в, з, у, та, до, на, a, to…) is glued to the next word with a no-break space,
+  // so it never stays alone at the end of a line.
+  const glue = str => str
+    .replace(/(?<=^|[\s(«"“])([A-Za-zА-Яа-яІіЇїЄєҐґ'’&]{1,2}|\d+\.)[ \t\n]+/g, "$1\u00A0")   // lookbehind, so chains like «і ви на» are all caught
+    .replace(/[ \t\n]+([—–])/g, "\u00A0$1");                                                    // a dash never starts a line
+
+  function setLang(lang) {
+    const t = I18N[lang] || I18N.uk;
+    document.documentElement.lang = lang;
+    document.title = t["meta.title"];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = t[el.dataset.i18n];
+      if (v !== undefined) el.textContent = glue(v);
+    });
+    document.querySelectorAll("[data-gp-badge]").forEach(img => { img.src = BADGES[lang]; img.alt = BADGE_ALT[lang]; img.classList.toggle("is-tight", lang === "uk"); });
+    // app screenshots come in both languages (03 is a video frame without text, so it is shared)
+    document.querySelectorAll("[data-src-uk]").forEach(img => { img.src = lang === "en" ? img.dataset.srcEn : img.dataset.srcUk; });
+    document.querySelectorAll("[data-gp-link]").forEach(a => { a.href = PLAY_URL; });
+    document.querySelectorAll('a[href^="privacy.html"]').forEach(a => { a.href = "privacy.html?lang=" + lang; });   // legal pages open in the same language
+    document.querySelectorAll('a[href^="terms.html"]').forEach(a => { a.href = "terms.html?lang=" + lang; });
+    document.querySelectorAll(".lang a").forEach(a => a.setAttribute("aria-current", a.dataset.lang === lang));
+    document.dispatchEvent(new Event("i18n:change"));
+
+    const list = document.getElementById("faq-list");
+    list.innerHTML = "";
+    t.faq.forEach(([q, a], i) => {
+      const d = document.createElement("details");
+      if (i === 0) d.open = true;
+      const s = document.createElement("summary"); s.textContent = glue(q);
+      const p = document.createElement("p"); p.className = "answer body"; p.textContent = glue(a);
+      d.append(s, p); list.append(d);
+    });
+
+    try { localStorage.setItem("easyfly-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    setLang(a.dataset.lang);
+    history.replaceState(null, "", "?lang=" + a.dataset.lang + location.hash);
+  }));
+
+  /* ===== Flipbook (About block) =====
+     Put your own cut-out photos on a white/transparent background into assets/people/
+     and list them here; while the list is empty, schematic silhouettes are shown. */
+  // A frame is a photo (.jpg) or a short looping clip (.mp4 with the photo as poster).
+  const PEOPLE_FRAMES = ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"].map(f => `assets/people/${f}`);
+  const FRAME_MS = 3200; // time each person stays on screen; the crossfade itself is 1600ms (CSS)
+
+  function silhouette(v) {
+    // v: {body, case, side, h, wide, lean}
+    const cx = 160, top = 40 + (100 - v.h);
+    const sx = v.side > 0 ? cx + 58 : cx - 58 - 56;
+    return `<svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="160" cy="410" rx="110" ry="8" fill="#eef1f8"/>
+      <g transform="rotate(${v.lean} 160 405)">
+        <circle cx="${cx}" cy="${top + 28}" r="26" fill="#bdcae4"/>
+        <rect x="${cx - 38 - v.wide}" y="${top + 62}" width="${76 + 2 * v.wide}" height="${170 - (100 - v.h) / 2}" rx="30" fill="${v.body}"/>
+        <rect x="${cx - 30}" y="${top + 215}" width="24" height="${405 - top - 215}" rx="12" fill="#3f5373"/>
+        <rect x="${cx + 6}" y="${top + 215}" width="24" height="${405 - top - 215}" rx="12" fill="#3f5373"/>
+      </g>
+      <rect x="${sx}" y="300" width="56" height="100" rx="10" fill="${v.case}"/>
+      <rect x="${sx + 20}" y="282" width="16" height="22" rx="4" fill="none" stroke="${v.case}" stroke-width="5"/>
+      <circle cx="${sx + 12}" cy="404" r="5" fill="#2d3c54"/><circle cx="${sx + 44}" cy="404" r="5" fill="#2d3c54"/>
+    </svg>`;
+  }
+  const PLACEHOLDER_FRAMES = [
+    { body: "#3c83f6", case: "#f97415", side: 1,  h: 100, wide: 0,  lean: 0 },
+    { body: "#f97415", case: "#88cb15", side: -1, h: 88,  wide: 6,  lean: -2 },
+    { body: "#88cb15", case: "#3c83f6", side: 1,  h: 94,  wide: 2,  lean: 3 },
+    { body: "#93affa", case: "#2d3c54", side: -1, h: 78,  wide: 10, lean: 0 },
+    { body: "#2d3c54", case: "#fe9974", side: 1,  h: 100, wide: -4, lean: -3 },
+    { body: "#fd844a", case: "#7c9acc", side: -1, h: 84,  wide: 4,  lean: 2 }
+  ];
+
+  (function initFlipbook() {
+    const box = document.getElementById("flipbook");
+    if (!box) return;
+    const frames = (PEOPLE_FRAMES.length ? PEOPLE_FRAMES : PLACEHOLDER_FRAMES).map(f => {
+      const d = document.createElement("div");
+      d.className = "flipbook__frame";
+      d.innerHTML = typeof f !== "string" ? silhouette(f)
+        : f.endsWith(".mp4") ? `<video src="${f}" poster="${f.replace(/\.mp4$/, ".jpg")}" muted loop playsinline preload="auto"></video>`
+        : `<img src="${f}" alt="" loading="lazy">`;
+      box.append(d);
+      return d;
+    });
+    if (PEOPLE_FRAMES.length) box.querySelector(".flipbook__note")?.remove();
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = (k, on) => {
+      frames[k].classList.toggle("is-on", on);
+      const v = frames[k].querySelector("video");
+      if (v && !reduced) on ? (v.currentTime = 0, v.play().catch(() => {})) : setTimeout(() => v.pause(), 1700);
+    };
+    let i = 0;
+    show(0, true);
+    if (reduced || frames.length < 2) return;
+    // A clip stays on screen for its full length (one loop), a photo for FRAME_MS.
+    const holdFor = k => {
+      const v = frames[k].querySelector("video");
+      return v && v.duration ? Math.max(FRAME_MS, v.duration * 1000 - 400) : FRAME_MS;
+    };
+    const next = () => {
+      show(i, false);
+      i = (i + 1) % frames.length;
+      show(i, true);
+      setTimeout(next, holdFor(i));
+    };
+    const v0 = frames[0].querySelector("video");
+    if (v0 && !v0.duration) v0.addEventListener("loadedmetadata", () => setTimeout(next, holdFor(0) - v0.currentTime * 1000), { once: true });
+    else setTimeout(next, holdFor(0));
+  })();
+
+  /* ===== Feature tour: scroll progress scrubs the texts, screens switch between them ===== */
+  (function initTour() {
+    const tour = document.getElementById("tour");
+    if (!tour) return;
+    const steps = [...tour.querySelectorAll(".tour__step")];
+    const screens = [...tour.querySelectorAll(".tour__screen img")];
+    const dots = [...tour.querySelectorAll(".tour__dots button")];
+    const n = steps.length;
+    tour.style.setProperty("--steps", n);
+    const FADE = 0.22;                 // share of a segment spent fading in (and the same fading out)
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const num = name => parseFloat(getComputedStyle(tour).getPropertyValue(name));
+    const vh = () => window.innerHeight;
+    let current = -1;
+    // Mobile: the phone follows the text of the current slide (see .tour__device in the mobile CSS).
+    const sticky = tour.querySelector(".tour__sticky");
+    const device = tour.querySelector(".tour__device");
+    const textEnd = k => {
+      const last = steps[k].lastElementChild || steps[k];
+      return last.getBoundingClientRect().bottom - sticky.getBoundingClientRect().top;
+    };
+    const placeDevice = () => { if (current >= 0) device.style.setProperty("--text-end", textEnd(current).toFixed(0) + "px"); };
+    const setScreen = k => {
+      if (k === current) return;
+      current = k;
+      placeDevice();
+      screens.forEach((el, i) => el.classList.toggle("is-on", i === k));
+      dots.forEach((el, i) => { el.classList.toggle("is-on", i === k); el.setAttribute("aria-selected", i === k); });
+    };
+    const pinnedAt = () => tour.getBoundingClientRect().top - num("--header"); // <= 0 once the card is pinned
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const s = -pinnedAt() / vh();     // scrolled distance inside the tour, in viewport heights
+      const lead = num("--lead"), seg = num("--seg");
+      steps.forEach((el, i) => {
+        const t = (s - lead - i * seg) / seg;   // 0..1 while this step owns the card
+        let o = Math.min(i === 0 ? 1 : t / FADE, i === n - 1 ? 1 : (1 - t) / FADE);   // the first text does not fade in, the last one does not fade out
+        o = Math.max(0, Math.min(1, o));
+        if (reduce) o = (i === 0 || t >= 0) && (i === n - 1 || t < 1) ? 1 : 0;
+        el.style.opacity = o.toFixed(3);
+        el.style.pointerEvents = o > 0.5 ? "auto" : "none";
+        el.setAttribute("aria-hidden", o < 0.5);
+      });
+      // the screen changes at the quiet moment between two texts
+      setScreen(Math.max(0, Math.min(n - 1, Math.floor((s - lead) / seg + 0.0001))));
+    };
+    // At the end of the last slide the stage shrinks into a rounded card (like the reference): inset, corner radius
+    // and shadow grow from 0 to the CSS values over the --tail, while the stage is still pinned. So when it starts
+    // to leave, the arm already ends at the visible edge of a card and never hangs cut off in mid-air.
+    const wrap = tour.parentElement;
+    const shape = () => {
+      const r = tour.getBoundingClientRect();
+      const open = num("--tail") * vh();
+      let closing = Math.min(1, Math.max(0, (innerHeight + open - r.bottom) / open));      // 0 → 1 over the tail, 1 once the stage starts leaving
+      if (reduce) closing = closing > 0 ? 1 : 0;
+      const k = 1 - closing;                                                               // 1 = full width
+      const inset = parseFloat(getComputedStyle(wrap).getPropertyValue("--inset"));
+      const radius = parseFloat(getComputedStyle(wrap).getPropertyValue("--radius"));
+      wrap.style.setProperty("--x", (inset * (1 - k)).toFixed(2) + "px");
+      wrap.style.setProperty("--r", (radius * (1 - k)).toFixed(2) + "px");
+      wrap.style.setProperty("--shadow", closing.toFixed(3));
+    };
+    const frame = () => { update(); shape(); };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    dots.forEach((d, i) => d.addEventListener("click", () => {
+      const y = window.scrollY + pinnedAt() + (num("--lead") + (i + 0.5) * num("--seg")) * vh();
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }));
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => { placeDevice(); onScroll(); });
+    document.addEventListener("i18n:change", placeDevice);
+    if (document.fonts) document.fonts.ready.then(placeDevice);
+    frame();
+  })();
+
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let saved = null; try { saved = localStorage.getItem("easyfly-lang"); } catch (e) {}
+  setLang(I18N[fromUrl] ? fromUrl : (I18N[saved] ? saved : "uk"));
+</script>
+</body>
+</html>

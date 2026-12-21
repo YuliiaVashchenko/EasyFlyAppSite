@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Політика конфіденційності EasyFly</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta name="description" content="Як EasyFly поводиться з вашими даними.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens (same as index.html, Figma: EasyFly / Design System) ===== */
+  :root {
+    --white: #ffffff;
+    --grey-900: #1d283a; --grey-800: #2d3c54; --grey-700: #3f5373; --grey-600: #516990;
+    --grey-500: #6380af; --grey-300: #9db1d8; --grey-200: #bdcae4;
+    --grey-100: #e0e5f2; --grey-50: #eef1f8; --grey-10: #f8fafc;
+    --blue-900: #114083; --blue-800: #3c83f6; --blue-200: #d6dffd; --blue-100: #e9edfe; --blue-50: #f4f6fe;
+    --font-heading: "Montserrat", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --radius-card: 24px;
+    --container: 1200px;
+    --narrow: 800px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--grey-800); background: var(--grey-10); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Header (as on the main page) ===== */
+  .header { position: sticky; top: 0; z-index: 10; background: rgba(248, 250, 252, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--grey-50); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 700; font-size: 22px; color: var(--grey-900); }
+  .logo__mark { width: 44px; height: 44px; display: block; margin: -4px 0; }
+  .header__right { display: flex; align-items: center; gap: 16px; }
+  .lang { display: inline-flex; padding: 4px; gap: 2px; background: var(--grey-50); border-radius: 999px; }
+  .lang a { min-width: 40px; height: 32px; padding: 0 10px; display: grid; place-items: center; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--grey-600); }
+  .lang a:hover { color: var(--grey-900); }
+  .lang a[aria-current="true"] { background: var(--blue-800); color: var(--white); }
+
+  /* ===== Policy text ===== */
+  .doc { max-width: var(--narrow); margin: 0 auto; padding: 64px 0 96px; }
+  .doc[hidden] { display: none; }
+  .doc h1 { font-family: var(--font-heading); font-weight: 700; font-size: 40px; line-height: 46px; color: var(--grey-900); text-wrap: balance; }
+  .doc .date { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--grey-500); }
+  .doc .lead { margin-top: 32px; padding: 24px; border-radius: var(--radius-card); background: var(--blue-50);
+    font-weight: 500; font-size: 18px; line-height: 28px; color: var(--grey-800); }
+  .doc h2 { margin-top: 48px; font-family: var(--font-heading); font-weight: 700; font-size: 24px; line-height: 30px; color: var(--grey-900); }
+  .doc p, .doc li { font-size: 16px; line-height: 26px; color: var(--grey-700); }
+  .doc h2 + p, .doc h2 + ul { margin-top: 14px; }
+  .doc p + p { margin-top: 14px; }
+  .doc p strong { color: var(--grey-900); font-weight: 600; }
+  .doc ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .doc li { position: relative; padding-left: 22px; }
+  .doc li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-800); }
+  .doc a { color: var(--blue-800); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  .doc a:hover { color: var(--blue-900); }
+  /* Placeholders still to fill in before publishing */
+  mark.todo { background: #fff3b0; color: var(--grey-900); padding: 0 4px; border-radius: 4px; }
+
+  /* ===== Footer strip (as on the main page) ===== */
+  .footer { background: var(--grey-900); color: var(--grey-200); }
+  .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; max-width: var(--narrow); margin: 0 auto; padding: 40px 0 36px; }
+  .footer .logo { color: var(--white); }
+  .footer .logo__mark { filter: brightness(0) invert(1); }
+  .footer__links { display: flex; gap: 4px 24px; flex-wrap: wrap; justify-content: center; }
+  .footer__links a { color: var(--grey-200); font-size: 14px; }
+  .footer__links a:hover, .footer__links a[aria-current="page"] { color: var(--white); text-decoration: underline; }
+  .footer .c1 { font-size: 14px; color: var(--grey-300); }
+
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    .doc { padding: 40px 0 72px; }
+    .doc h1 { font-size: 28px; line-height: 34px; }
+    .doc .lead { margin-top: 24px; padding: 20px; font-size: 16px; line-height: 24px; }
+    .doc h2 { margin-top: 36px; font-size: 20px; line-height: 26px; }
+    .doc p, .doc li { font-size: 15px; line-height: 24px; }
+    .footer__bottom { flex-direction: column; text-align: center; gap: 12px; padding: 32px 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" data-home aria-label="EasyFly"><img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly</a>
+    <div class="header__right">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="?lang=uk" data-lang="uk">UA</a>
+        <a href="?lang=en" data-lang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== Українська ===== -->
+  <article class="doc" lang="uk" data-doc="uk">
+    <h1>Політика конфіденційності EasyFly</h1>
+    <p class="date">Діє з: <mark class="todo">[ДД.ММ.РРРР]</mark></p>
+    <p class="lead">В EasyFly немає реєстрації та реклами. Ми не просимо ваше ім'я, телефон, пошту чи дані про рейси і нічого не продаємо. Статистику збираємо лише якщо ви погодилися.</p>
+
+    <h2>Хто ми</h2>
+    <p>EasyFly розробляє Юлія Ващенко (Yuliia Vashchenko). Питання щодо ваших даних пишіть на <mark class="todo">[email для звернень]</mark>.</p>
+
+    <h2>Що зберігається на вашому телефоні</h2>
+    <p>Мова, налаштування звуку, екран, на якому ви зупинилися, і ваш вибір щодо статистики. Нам ці дані не надсилаються. Якщо у вас увімкнено резервне копіювання Android, вони можуть зберегтися у вашому обліковому записі Google.</p>
+
+    <h2>Що ми отримуємо</h2>
+    <p><strong>Анонімна статистика — лише з вашої згоди.</strong> Під час першого запуску ми запитуємо дозвіл. Якщо ви погодилися, Google Analytics for Firebase збирає: які екрани ви відкриваєте і що робите в застосунку, модель телефону, версію Android і застосунку, мову, приблизне місце (країна, місто) і випадковий ідентифікатор встановлення. Це допомагає нам зрозуміти, що працює, а що варто покращити. Рекламний ідентифікатор ми не збираємо, для реклами дані не використовуються. Якщо ви відмовилися, застосунок працює так само.</p>
+    <p><strong>Звіти про збої.</strong> Якщо застосунок аварійно закривається, Firebase Crashlytics надсилає технічний опис помилки, модель телефону, версії Android і застосунку та випадковий ідентифікатор. Так ми знаходимо і виправляємо помилки. Ваших особистих даних у звіті немає.</p>
+    <p><strong>Відгуки.</strong> Якщо ви надсилаєте відгук, ми отримуємо лише ваш текст через сервіс Formspree. Не пишіть у ньому особистих даних, якщо не хочете, щоб ми відповіли. Якщо залишите свою пошту, ми використаємо її лише для відповіді.</p>
+    <p><strong>Відео.</strong> Навчальні відео завантажуються разом із застосунком і зберігаються на вашому телефоні. Щоб їх показати, застосунок не звертається до сторонніх серверів.</p>
+
+    <h2>Хто обробляє дані</h2>
+    <p>Лише сервіси, які працюють на нас: Google (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>) і <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>. Їхні сервери можуть бути за межами України та ЄС, зокрема в США; для цього вони використовують стандартні договірні положення ЄС або EU-U.S. Data Privacy Framework. Інакше ми розкриваємо дані лише на законну вимогу державних органів.</p>
+
+    <h2>Скільки зберігаємо</h2>
+    <ul>
+      <li>Статистика — <mark class="todo">[2 / 14]</mark> місяці.</li>
+      <li>Звіти про збої — 90 днів.</li>
+      <li>Відгуки — до 2 років.</li>
+      <li>Дані на телефоні — доки ви не видалите застосунок.</li>
+    </ul>
+
+    <h2>Ваш вибір і права</h2>
+    <ul>
+      <li>Увімкнути або вимкнути статистику: Налаштування застосунку → «Анонімна статистика». Після вимкнення нові дані не збираються.</li>
+      <li>Видалити дані з телефону: видаліть застосунок або очистіть його дані в налаштуваннях Android.</li>
+      <li>Ви можете попросити показати, виправити чи видалити ваші дані, а також поскаржитися до Уповноваженого Верховної Ради України з прав людини або до органу захисту даних у вашій країні ЄС (у Польщі — UODO). Статистика прив'язана лише до випадкового ідентифікатора, тож зазвичай ми не можемо пов'язати її з вами. Ми відповідаємо протягом 30 днів.</li>
+    </ul>
+
+    <h2>Вік</h2>
+    <p>EasyFly призначений для людей від 16 років. Якщо дитина надіслала нам свої дані, напишіть нам, і ми їх видалимо.</p>
+
+    <h2>Зміни</h2>
+    <p>Якщо ми змінимо цю політику, нова версія з'явиться на цій сторінці з новою датою. Про важливі зміни повідомимо в застосунку.</p>
+  </article>
+
+  <!-- ===== English ===== -->
+  <article class="doc" lang="en" data-doc="en" hidden>
+    <h1>EasyFly Privacy Policy</h1>
+    <p class="date">Effective from: <mark class="todo">[DD.MM.YYYY]</mark></p>
+    <p class="lead">EasyFly has no sign-up and no ads. We don't ask for your name, phone number, email or flight details, and we don't sell anything. We collect usage statistics only if you agree.</p>
+
+    <h2>Who we are</h2>
+    <p>EasyFly is developed by Yuliia Vashchenko. For questions about your data, write to <mark class="todo">[contact email]</mark>.</p>
+
+    <h2>What is stored on your phone</h2>
+    <p>Your language, sound settings, the screen where you stopped, and your choice about statistics. This data is not sent to us. If Android backup is turned on, it may be saved in your Google account.</p>
+
+    <h2>What we receive</h2>
+    <p><strong>Anonymous statistics, only with your consent.</strong> When you first open the app, we ask for permission. If you agree, Google Analytics for Firebase collects which screens you open and what you do in the app, your phone model, Android and app version, language, approximate location (country, city) and a random installation ID. This helps us understand what works and what to improve. We don't collect the advertising ID, and the data is not used for ads. If you decline, the app works exactly the same.</p>
+    <p><strong>Crash reports.</strong> If the app crashes, Firebase Crashlytics sends a technical description of the error, your phone model, Android and app versions and a random ID. This is how we find and fix bugs. The report contains no personal data.</p>
+    <p><strong>Feedback.</strong> If you send feedback, we receive only your text, via the Formspree service. Don't include personal data unless you want us to reply. If you leave your email, we will use it only to reply.</p>
+    <p><strong>Videos.</strong> The tutorial videos are downloaded together with the app and stored on your phone. The app does not contact any third-party servers to play them.</p>
+
+    <h2>Who processes the data</h2>
+    <p>Only services that work for us: Google (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase</a>) and <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree</a>. Their servers may be outside Ukraine and the EU, including in the USA; for this they use the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework. Otherwise, we disclose data only when lawfully required by public authorities.</p>
+
+    <h2>How long we keep it</h2>
+    <ul>
+      <li>Statistics: <mark class="todo">[2 / 14]</mark> months.</li>
+      <li>Crash reports: 90 days.</li>
+      <li>Feedback: up to 2 years.</li>
+      <li>Data on your phone: until you delete the app.</li>
+    </ul>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li>To turn statistics on or off, go to App settings → “Anonymous statistics”. Once turned off, no new data is collected.</li>
+      <li>To delete data from your phone, uninstall the app or clear its data in Android settings.</li>
+      <li>You can ask us to show, correct or delete your data, and you can complain to the Ukrainian Parliament Commissioner for Human Rights or to the data protection authority in your EU country (in Poland, UODO). Statistics are linked only to a random ID, so we usually cannot connect them to you. We reply within 30 days.</li>
+    </ul>
+
+    <h2>Age</h2>
+    <p>EasyFly is intended for people aged 16 and over. If a child has sent us their data, write to us and we will delete it.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, the new version will appear on this page with a new date. We will let you know about important changes in the app.</p>
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom">
+      <a href="index.html" class="logo" data-home><img class="logo__mark" src="assets/logo.svg" alt=""> EasyFly</a>
+      <nav class="footer__links" aria-label="Legal">
+        <a href="privacy.html" aria-current="page" data-t="privacy"></a>
+        <a href="terms.html" data-t="terms"></a>
+      </nav>
+      <span class="c1">© 2026 EasyFly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const T = {
+    uk: { title: "Політика конфіденційності EasyFly", privacy: "Політика конфіденційності", terms: "Умови використання" },
+    en: { title: "EasyFly Privacy Policy", privacy: "Privacy Policy", terms: "Terms & Conditions" },
+  };
+  // Same rule as on the main page: 1–2 letter words and list numbers stick to the next word, a dash never starts a line.
+  const glue = str => str
+    .replace(/(?<=^|[\s(«"“])([A-Za-zА-Яа-яІіЇїЄєҐґ'’&]{1,2}|\d+\.)[ \t\n]+/g, "$1 ")
+    .replace(/[ \t\n]+([—–→])/g, " $1");
+  document.querySelectorAll(".doc").forEach(doc => {
+    const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) n.textContent = glue(n.textContent);
+  });
+
+  function setLang(lang) {
+    const t = T[lang] || T.uk;
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-doc]").forEach(d => { d.hidden = d.dataset.doc !== lang; });
+    document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+    document.querySelectorAll("[data-home]").forEach(a => { a.href = "index.html?lang=" + lang; });
+    document.querySelectorAll('a[href^="terms.html"]').forEach(a => { a.href = "terms.html?lang=" + lang; });
+    document.querySelectorAll(".lang a").forEach(a => a.setAttribute("aria-current", a.dataset.lang === lang));
+    try { localStorage.setItem("easyfly-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    setLang(a.dataset.lang);
+    history.replaceState(null, "", "?lang=" + a.dataset.lang);
+  }));
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  let saved = null; try { saved = localStorage.getItem("easyfly-lang"); } catch (e) {}
+  setLang(T[fromUrl] ? fromUrl : (T[saved] ? saved : "uk"));
+</script>
+</body>
+</html>
